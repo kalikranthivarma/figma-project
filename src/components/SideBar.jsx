@@ -1,3 +1,4 @@
+
 import {
   MessageSquare,
   Video,
@@ -10,19 +11,21 @@ import {
 import { NavLink } from "react-router-dom";
 
 const navItem = ({ isActive }) =>
-  `flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition ${isActive
-    ? "bg-white/10 text-white"
-    : "text-white/50 hover:bg-white/5 hover:text-white/80"
+  `flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition ${
+    isActive
+      ? "bg-white/10 text-white"
+      : "text-white/50 hover:bg-white/5 hover:text-white/80"
   }`;
 
-export default function Sidebar({ onToggle }) {
+export default function Sidebar({ onToggle, onNavigate }) {
   return (
     <aside
       className="
         flex
-        h-[900px]          /* ✅ HEIGHT = 900 */
-       sm:w-[300px]
-        w-[375px]
+        h-[900px]
+        w-[376px]
+        md:w-[300px]
+        xl:w-[300px]
         flex-col
         rounded-2xl
         bg-gradient-to-b from-[#0f0f10] to-[#0b0b0b]
@@ -30,56 +33,45 @@ export default function Sidebar({ onToggle }) {
         ring-1 ring-white/5
       "
     >
-
-
       {/* LOGO */}
       <div className="mb-6 flex items-center justify-between">
-        {/* Logo */}
         <img
           src="./public/Logo.png"
           alt="codegnan"
           className="h-8 w-auto object-contain"
         />
 
-        {/* Action Icon */}
-        {/* <button className="grid h-8 w-8 place-items-center rounded-md hover:bg-white/5">
+        <button
+          onClick={onToggle}
+          className="grid h-8 w-8 place-items-center rounded-md hover:bg-white/5"
+        >
           <img
             src="./public/ui-icons.png"
             alt="ui-icon"
             className="h-5 w-5 object-contain"
           />
-        </button> */}
-        <button
-  onClick={onToggle}
-  className="grid h-8 w-8 place-items-center rounded-md hover:bg-white/5"
->
-  <img
-    src="./public/ui-icons.png"
-    alt="ui-icon"
-    className="h-5 w-5 object-contain"
-  />
-</button>  
-
+        </button>
       </div>
-
-
 
       {/* GENERAL */}
       <p className="mb-3 text-xs font-medium text-white/35">General</p>
       <nav className="space-y-2">
-        <NavLink to="/chat" className={navItem}>
+        <NavLink to="/chat" className={navItem} onClick={onNavigate}>
           <MessageSquare size={16} />
           AI Chat
         </NavLink>
-        <NavLink to="/video" className={navItem}>
+
+        <NavLink to="/video" className={navItem} onClick={onNavigate}>
           <Video size={16} />
           AI Video
         </NavLink>
-        <NavLink to="/image" className={navItem}>
+
+        <NavLink to="/image" className={navItem} onClick={onNavigate}>
           <ImageIcon size={16} />
           AI Image
         </NavLink>
-        <NavLink to="/development" className={navItem}>
+
+        <NavLink to="/development" className={navItem} onClick={onNavigate}>
           <Code2 size={16} />
           AI Development
         </NavLink>
@@ -107,7 +99,6 @@ export default function Sidebar({ onToggle }) {
         ))}
       </div>
 
-
       {/* UPGRADE PLAN */}
       <div className="mt-80 rounded-2xl bg-gradient-to-r from-[#4c66ff] to-[#3b3fd8] p-4">
         <div className="flex items-start gap-3">
@@ -130,14 +121,12 @@ export default function Sidebar({ onToggle }) {
       {/* USER PROFILE */}
       <div className="mt-5 flex items-center justify-between rounded-xl px-2 py-2 hover:bg-white/5">
         <div className="flex items-center gap-3">
-          {/* Avatar */}
           <img
             src="/Pic.jpg"
             alt="Nutan Sai Nandam"
             className="h-10 w-10 rounded-full object-cover"
           />
 
-          {/* Name + Website */}
           <div className="leading-tight">
             <p className="text-sm font-semibold text-white">
               Nutan Sai Nandam
@@ -148,13 +137,11 @@ export default function Sidebar({ onToggle }) {
           </div>
         </div>
 
-        {/* Menu */}
         <MoreHorizontal
           size={18}
           className="cursor-pointer text-white/50 hover:text-white/80"
         />
       </div>
-
     </aside>
   );
 }
